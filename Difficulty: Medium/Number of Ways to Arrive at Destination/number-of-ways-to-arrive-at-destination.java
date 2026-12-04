@@ -1,28 +1,37 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
 class Solution {
     public int countPaths(int V, int[][] edges) {
-        // code here
-                int MOD = (int)1e9 + 7;
+        if (V == 0) return 0;
+        if (V == 1) return 1;
 
-        // Adjacency list
-        List<List<int[]>> adj = new ArrayList<>();
-        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());
+        final int MOD = 1_000_000_007;
 
-        for (int[] e : edges) {
-            adj.get(e[0]).add(new int[]{e[1], e[2]});
-            adj.get(e[1]).add(new int[]{e[0], e[2]});
+        // Build adjacency list: each entry is [neighbor, time]
+        ArrayList<ArrayList<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
         }
-
-        // Min heap → {distance, node}
-        PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
+        for (int[] edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
+            int time = edge[2];
+            adj.get(u).add(new int[]{v, time});
+            adj.get(v).add(new int[]{u, time});
+        }
 
         long[] dist = new long[V];
         Arrays.fill(dist, Long.MAX_VALUE);
-
-        int[] ways = new int[V];
-
         dist[0] = 0;
+
+        long[] ways = new long[V];
         ways[0] = 1;
 
+        // Min-heap storing [current_time, node]
+        PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(a -> a[0]));
         pq.offer(new long[]{0, 0});
 
         while (!pq.isEmpty()) {
@@ -30,27 +39,23 @@ class Solution {
             long d = curr[0];
             int u = (int) curr[1];
 
+            // Skip stale entries in the priority queue
             if (d > dist[u]) continue;
 
-            for (int[] nei : adj.get(u)) {
-                int v = nei[0];
-                long w = nei[1];
+            for (int[] edge : adj.get(u)) {
+                int v = edge[0];
+                int time = edge[1];
 
-                long newDist = d + w;
-
-                // Found shorter path
-                if (newDist < dist[v]) {
-                    dist[v] = newDist;
+                if (dist[u] + time < dist[v]) {
+                    dist[v] = dist[u] + time;
                     ways[v] = ways[u];
-                    pq.offer(new long[]{newDist, v});
-                }
-                // Found another shortest path
-                else if (newDist == dist[v]) {
+                    pq.offer(new long[]{dist[v], v});
+                } else if (dist[u] + time == dist[v]) {
                     ways[v] = (ways[v] + ways[u]) % MOD;
                 }
             }
         }
 
-        return ways[V - 1];
+        return (int) (ways[V - 1] % MOD);
     }
 }
