@@ -1,0 +1,7 @@
+<h2><a href="https://www.geeksforgeeks.org/problems/ncr-mod-m-part-10038/1">nCr mod M</a></h2><h3>Difficulty Level : Difficulty: Hard</h3><hr><div class="problems_problem_content__Xm_eO" style="--text-color: var(--problem-text-color);"><p class="PDq2pG_selectionAnchorContainer" data-start="117" data-end="255"><span style="font-size: 14pt;">Given two integers <strong data-start="136" data-end="141">n</strong> and <strong data-start="146" data-end="151">r</strong>, compute the value of nCr.&nbsp;</span></p><p><span style="font-size: 14pt;"> </span></p><p data-start="260" data-end="335"><span style="font-size: 14pt;">Since the answer can be very large, return the result modulo 10<sup>6</sup>+3.</span></p><p><span style="font-size: 18px;"><strong>Examples :</strong></span></p><pre><strong><span style="font-size: 18px;">Input: </span></strong><span style="font-size: 18px;">n = 5, r = 2
+<strong>Output: </strong>10
+<strong>Explanation: </strong><sup>5</sup>C<sub>2</sub> = 5! / (2! * 3!) = 10</span>
+</pre><pre><span style="font-size: 18px;"><strong>Input: </strong>n = 3, r = 2
+<strong>Output: </strong>3
+<strong>Explanation: </strong><sup>3</sup>C<sub>2</sub> = 3! / (2! * 1!) = 3</span> 
+</pre></div><br><p><span style=font-size:18px><strong>Topic Tags : </strong><br><code>Combinatorial</code>&nbsp;<code>Modular Arithmetic</code>&nbsp;
